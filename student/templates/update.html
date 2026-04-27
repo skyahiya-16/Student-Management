@@ -1,0 +1,289 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Student - {{ student.first_name }} {{ student.last_name }}</title>
+    <link rel="stylesheet" href="{% static 'css/form.css' %}">
+    
+</head>
+<body>
+    <div class="container">
+        <a href="{% url 'dashboard' %}" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+        <div class="form-header">
+            <h1>✏️ Update Student</h1>
+            <p>Editing: {{ student.first_name }} {{ student.last_name }} (ID: {{ student.student_id }})</p>
+        </div>
+
+        <div class="form-container">
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="alert {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <span class="section-icon">👤</span>
+                        Personal Information
+                    </h3>
+
+                    <!-- Profile Image -->
+                    <div class="form-group form-grid-full">
+                        <label>Profile Image</label>
+                        {% if student.profile_image %}
+                        <div class="current-image">
+                            <img src="{{ student.profile_image.url }}" width="100" alt="Current Profile">
+                        </div>
+                        <p style="color: rgba(255,255,255,0.6); font-size: 12px; margin-top: 8px;">
+                            Current image shown above. Upload new to replace.
+                        </p>
+                        {% endif %}
+                        <div class="profile-upload">
+                            <input type="file" name="profile_image" accept="image/*" id="profileInput">
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Student ID <span>*</span></label>
+                            <input type="text" value="{{ student.student_id }}" disabled style="opacity: 0.5;">
+                            <small style="color: rgba(255,255,255,0.5);">Cannot be changed</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Date of Birth <span>*</span></label>
+                            <input type="date" name="dob" value="{{ student.dob|date:'Y-m-d' }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>First Name <span>*</span></label>
+                            <input type="text" name="first_name" value="{{ student.first_name }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Last Name <span>*</span></label>
+                            <input type="text" name="last_name" value="{{ student.last_name }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Age <span>*</span></label>
+                            <input type="number" name="age" value="{{ student.age }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Gender <span>*</span></label>
+                            <select name="gender" required>
+                                <option value="male" {% if student.gender == 'male' %}selected{% endif %}>Male</option>
+                                <option value="female" {% if student.gender == 'female' %}selected{% endif %}>Female</option>
+                                <option value="other" {% if student.gender == 'other' %}selected{% endif %}>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Mobile Number <span>*</span></label>
+                            <input type="tel" name="mobile" value="{{ student.mobile }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email Address <span>*</span></label>
+                            <input type="email" name="email" value="{{ student.email }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Present Class <span>*</span></label>
+                            <select name="present_class" required>
+                                <option value="8th" {% if student.present_class == '8th' %}selected{% endif %}>8th</option>
+                                <option value="9th" {% if student.present_class == '9th' %}selected{% endif %}>9th</option>
+                                <option value="10th" {% if student.present_class == '10th' %}selected{% endif %}>10th</option>
+                                <option value="11th" {% if student.present_class == '11th' %}selected{% endif %}>11th</option>
+                                <option value="12th" {% if student.present_class == '12th' %}selected{% endif %}>12th</option>
+                                <option value="11th_neet" {% if student.present_class == '11th_neet' %}selected{% endif %}>11th + NEET</option>
+                                <option value="12th_neet" {% if student.present_class == '12th_neet' %}selected{% endif %}>12th + NEET</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Blood Group</label>
+                            <select name="blood_group">
+                                <option value="">Select Blood Group</option>
+                                <option value="A+" {% if student.blood_group == 'A+' %}selected{% endif %}>A+</option>
+                                <option value="A-" {% if student.blood_group == 'A-' %}selected{% endif %}>A-</option>
+                                <option value="B+" {% if student.blood_group == 'B+' %}selected{% endif %}>B+</option>
+                                <option value="B-" {% if student.blood_group == 'B-' %}selected{% endif %}>B-</option>
+                                <option value="AB+" {% if student.blood_group == 'AB+' %}selected{% endif %}>AB+</option>
+                                <option value="AB-" {% if student.blood_group == 'AB-' %}selected{% endif %}>AB-</option>
+                                <option value="O+" {% if student.blood_group == 'O+' %}selected{% endif %}>O+</option>
+                                <option value="O-" {% if student.blood_group == 'O-' %}selected{% endif %}>O-</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grid" style="margin-top: 20px;">
+                        <div class="form-group form-grid-full">
+                            <label>Current Address <span>*</span></label>
+                            <textarea name="current_address" required>{{ student.current_address }}</textarea>
+                        </div>
+
+                        <div class="form-group form-grid-full">
+                            <label>Permanent Address</label>
+                            <textarea name="permanent_address">{{ student.permanent_address }}</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education Details -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <span class="section-icon">🎓</span>
+                        Education Details
+                    </h3>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Previous Class <span>*</span></label>
+                            <input type="text" name="previous_class" value="{{ student.previous_class }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Previous Marks/Percentage <span>*</span></label>
+                            <input type="text" name="previous_marks" value="{{ student.previous_marks }}" required>
+                        </div>
+
+                        <div class="form-group form-grid-full">
+                            <label>Previous School/College Name <span>*</span></label>
+                            <input type="text" name="previous_school" value="{{ student.previous_school }}" required>
+                        </div>
+
+                        <div class="form-group form-grid-full">
+                            <label>Board/University</label>
+                            <input type="text" name="board" value="{{ student.board }}">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Documents -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <span class="section-icon">📄</span>
+                        Documents Upload
+                    </h3>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Previous Marksheet</label>
+                            {% if student.previous_marksheet %}
+                            <span class="current-file">📄 Current file uploaded</span>
+                            {% endif %}
+                            <div class="file-upload">
+                                <input type="file" name="previous_marksheet" accept=".pdf,.jpg,.jpeg,.png">
+                            </div>
+                            <small style="color: rgba(255, 255, 255, 0.6);">Upload new to replace</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Aadhaar Card</label>
+                            {% if student.aadhaar_card %}
+                            <span class="current-file">📄 Current file uploaded</span>
+                            {% endif %}
+                            <div class="file-upload">
+                                <input type="file" name="aadhaar_card" accept=".pdf,.jpg,.jpeg,.png">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Signature Image</label>
+                            {% if student.signature %}
+                            <span class="current-file">✍️ Current signature uploaded</span>
+                            {% endif %}
+                            <div class="file-upload">
+                                <input type="file" name="signature" accept=".jpg,.jpeg,.png">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Other Documents</label>
+                            {% if student.other_documents %}
+                            <span class="current-file">📄 Current file uploaded</span>
+                            {% endif %}
+                            <div class="file-upload">
+                                <input type="file" name="other_documents" accept=".pdf,.jpg,.jpeg,.png">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fees Details -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <span class="section-icon">💰</span>
+                        Fees Details
+                    </h3>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Total Fees <span>*</span></label>
+                            <input type="number" name="total_fees" value="{{ student.total_fees }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Paid Fees <span>*</span></label>
+                            <input type="number" name="paid_fees" value="{{ student.paid_fees }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Remaining Fees</label>
+                            <input type="number" name="remaining_fees" value="{{ student.remaining_fees }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Payment Mode</label>
+                            <select name="payment_mode">
+                                <option value="">Select Payment Mode</option>
+                                <option value="cash" {% if student.payment_mode == 'cash' %}selected{% endif %}>Cash</option>
+                                <option value="online" {% if student.payment_mode == 'online' %}selected{% endif %}>Online Transfer</option>
+                                <option value="cheque" {% if student.payment_mode == 'cheque' %}selected{% endif %}>Cheque</option>
+                                <option value="card" {% if student.payment_mode == 'card' %}selected{% endif %}>Card</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Admission Date <span>*</span></label>
+                            <input type="date" name="admission_date" value="{{ student.admission_date|date:'Y-m-d' }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Fee Status</label>
+                            <select name="fee_status">
+                                <option value="partial" {% if student.fee_status == 'partial' %}selected{% endif %}>Partial</option>
+                                <option value="full" {% if student.fee_status == 'full' %}selected{% endif %}>Full Paid</option>
+                                <option value="pending" {% if student.fee_status == 'pending' %}selected{% endif %}>Pending</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="button" onclick="window.location.href='{% url 'dashboard' %}'">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        💾 Update Student
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

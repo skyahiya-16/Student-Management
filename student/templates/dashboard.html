@@ -1,0 +1,297 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Management Dashboard</title>
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">
+        <span>🚀</span>
+        <span>RADIANCE ACADEMY</span>
+    </div>
+    <ul>
+        <li><a href="{% url 'form' %}">📝 Add Student</a></li>
+        <li><a href="{% url 'excel_import' %}">📊 Import Excel</a></li> 
+        <li>
+        <form method="POST" action="{% url 'logout' %}" style="display: inline;">
+        {% csrf_token %}
+        <button type="submit" class="logout" style="background: none; border: none; cursor: pointer;">
+            🚪 Logout
+        </button>
+        </form>
+</li>
+    </ul>
+</div>
+
+<div class="stats">
+    <!-- Total Students - Single Line -->
+    <div class="stats-total">
+        <div class="card-total">
+            <h3>🎓 Total Students</h3>
+            <p>{{ total_students }}</p>
+        </div>
+    </div>
+    
+    <!-- Class-wise Stats - One Line -->
+    <div class="stats-classes">
+        <div class="card">
+            <h3>Class 8th</h3>
+            <p>{{ class_8th }}</p>
+        </div>
+        <div class="card">
+            <h3>Class 9th</h3>
+            <p>{{ class_9th }}</p>
+        </div>
+        <div class="card">
+            <h3>Class 10th</h3>
+            <p>{{ class_10th }}</p>
+        </div>
+        <div class="card">
+            <h3>Class 11th</h3>
+            <p>{{ class_11th }}</p>
+        </div>
+        <div class="card">
+            <h3>Class 12th</h3>
+            <p>{{ class_12th }}</p>
+        </div>
+        <div class="card">
+            <h3>11th + NEET</h3>
+            <p>{{ class_11th_neet }}</p>
+        </div>
+        <div class="card">
+            <h3>12th + NEET</h3>
+            <p>{{ class_12th_neet }}</p>
+        </div>
+    </div>
+</div>
+
+<!-- TABLE SECTION -->
+<div class="table-container">
+    <div class="table-header">
+        <h2>📚 All Students Records</h2>
+
+        <form method="GET" action="" class="search-box">
+            <input type="text" name="q" value="{{ query|default:'' }}"
+                   placeholder="🔍 Search by name, email, mobile...">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+</div>
+
+
+    <div class="table-box">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student Id</th>
+                    <th>Profile Image</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>DOB</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Email Id</th>
+                    <th>Mobile</th>
+                    <th>Class</th>
+                    <th>Blood Group</th>
+                    <th>Previous Class</th>
+                    <th>Previous Class Marks</th>
+                    <th>Previous School/College Name</th>
+                    <th>Board</th>
+                    <th>Admission Date</th>
+                    <th>Total Fees</th>
+                    <th>Paid Fees</th>
+                    <th>Remaining Fees</th>
+                    <th>Payment Mode</th>
+                    <th>Fees Status</th>
+                    <th>Current Address</th>
+                    <th>Permanent Address</th>
+                    <th>Previous Results</th>
+                    <th>Signature</th>
+                    <th>Aadhaar Card</th>
+                    <th>Other Documnets</th>
+                    <th>Actions</th>
+                    <th>Download</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in students %}
+                <tr>
+                    <td>{{i.student_id}}</td>
+                    <td>
+    {% if i.profile_image %}
+        <img src="{{ i.profile_image.url }}" width="50" alt="Profile">
+    {% else %}
+        <span style="color: rgba(255, 255, 255, 0.5);">No Image</span>
+    {% endif %}
+</td>
+                    <td>{{i.first_name}}</td>
+                    <td>{{i.last_name}}</td>
+                    <td>{{i.dob}}</td>
+                    <td>{{i.age}}</td>
+                    <td>{{i.gender}}</td>
+                    <td>{{i.email}}</td>
+                    <td>{{i.mobile}}</td>
+                    <td>{{i.present_class}}</td>
+                    <td>{{i.blood_group}}</td>
+                    <td>{{i.previous_class}}</td>
+                    <td>{{i.previous_marks}}</td>
+                    <td>{{i.previous_school}}</td>
+                    <td>{{i.board}}</td>
+                    <td>{{i.admission_date}}</td>
+                    <td>{{i.total_fees}}</td>
+                    <td>{{i.paid_fees}}</td>
+                    <td>{{i.remaining_fees}}</td>
+                    <td>{{i.payment_mode}}</td>
+                    <td>{{i.fee_status}}</td>
+                    <td>{{i.current_address}}</td>
+                    <td>{{i.permanent_address}}</td>
+                    <td>
+                        <div class="doc-preview"> 
+                            {% if i.previous_marksheet %}
+                            <a href="#marksheet{{ i.student_id }}">
+                                <img src="https://via.placeholder.com/50/0072ff/ffffff?text=Result" class="doc-img" alt="Marksheet"></a>
+                                <a href="#marksheet{{ i.student_id }}" class="view-btn">View</a>
+                            {% else %}
+                            <span style="color: rgba(255, 255, 255, 0.5);">-</span>
+                            {% endif %}
+                        </div>
+                    </td>
+                    
+                    <td>
+                        <div class="doc-preview"> 
+                            {% if i.signature %}
+                            <a href="#signature{{ i.student_id }}">
+                                <img src="https://via.placeholder.com/50/0072ff/ffffff?text=Signature" class="doc-img" alt="Signature"></a>
+                                <a href="#signature{{ i.student_id }}" class="view-btn">View</a>
+                            {% else %}
+                            <span style="color: rgba(255, 255, 255, 0.5);">-</span>
+                            {% endif %}
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="doc-preview"> 
+                            {% if i.aadhaar_card %}
+                            <a href="#aadhaar_card{{ i.student_id }}">
+                                <img src="https://via.placeholder.com/50/0072ff/ffffff?text=Aadhaar" class="doc-img" alt="Aadhaar Card"></a>
+                                <a href="#aadhaar_card{{ i.student_id }}" class="view-btn">View</a>
+                            {% else %}
+                            <span style="color: rgba(255, 255, 255, 0.5);">-</span>
+                            {% endif %}
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="doc-preview"> 
+                            {% if i.other_documents %}
+                            <a href="#other_documents{{ i.student_id }}">
+                                <img src="https://via.placeholder.com/50/0072ff/ffffff?text=Other" class="doc-img" alt="Other Documnets"></a>
+                                <a href="#other_documents{{ i.student_id }}" class="view-btn">View</a>
+                            {% else %}
+                            <span style="color: rgba(255, 255, 255, 0.5);">-</span>
+                            {% endif %}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="action-btns">
+                            <a href="{% url 'update_student' i.student_id %}" class="update-btn">✏️ Edit</a>
+                            <a href="{% url 'delete_student' i.student_id %}" class="delete-btn" onclick="return confirm('Are you sure you want to delete this student?');">🗑️</a>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="action-btns">
+                            <a href="{% url 'download_form' i.student_id %}" class="update-btn" target="_blank">📄 Download</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- PAGINATION -->
+{% if students.has_other_pages %}
+<div class="pagination">
+    <!-- First Page -->
+    {% if students.has_previous %}
+    <a href="?q={{ query }}&page=1">« First</a>
+    <a href="?q={{ query }}&page={{ students.previous_page_number }}">‹ Prev</a>
+    {% endif %}
+
+    {% for num in students.paginator.page_range %}
+    {% if students.number == num %}
+        <span class="active">{{ num }}</span>
+    {% elif num > students.number|add:'-3' and num < students.number|add:'3' %}
+        <a href="?q={{ query }}&page={{ num }}">{{ num }}</a>
+    {% endif %}
+    {% endfor %}
+
+    {% if students.has_next %}
+    <a href="?q={{ query }}&page={{ students.next_page_number }}">Next ›</a>
+    <a href="?q={{ query }}&page={{ students.paginator.num_pages }}">Last »</a>
+    {% endif %}
+
+    
+    <!-- Page Info -->
+    <span class="page-info">
+        Page {{ students.number }} of {{ students.paginator.num_pages }} 
+        ({{ total_students }} total students)
+    </span>
+</div>
+{% endif %}
+
+
+<!-- MODALS FOR DOCUMENT VIEWING -->
+{% for i in students %}
+
+<!-- Marksheet Modal -->
+{% if i.previous_marksheet %}
+<div id="marksheet{{ i.student_id }}" class="modal">
+    <div class="modal-content">
+        <a href="#" class="close">&times;</a>
+        <img src="{{ i.previous_marksheet.url }}" alt="Marksheet - {{ i.first_name }} {{ i.last_name }}">
+    </div>
+</div>
+{% endif %}
+
+<!-- Signature Modal -->
+{% if i.signature %}
+<div id="signature{{ i.student_id }}" class="modal">
+    <div class="modal-content">
+        <a href="#" class="close">&times;</a>
+        <img src="{{ i.signature.url }}" alt="Signature - {{ i.first_name }} {{ i.last_name }}">
+    </div>
+</div>
+{% endif %}
+
+<!-- Aadhaar Modal -->
+{% if i.aadhaar_card %}
+<div id="aadhaar_card{{ i.student_id }}" class="modal">
+    <div class="modal-content">
+        <a href="#" class="close">&times;</a>
+        <img src="{{ i.aadhaar_card.url }}" alt="Aadhaar - {{ i.first_name }} {{ i.last_name }}">
+    </div>
+</div>
+{% endif %}
+
+<!-- Other Documents Modal -->
+{% if i.other_documents %}
+<div id="other_documents{{ i.student_id }}" class="modal">
+    <div class="modal-content">
+        <a href="#" class="close">&times;</a>
+        <img src="{{ i.other_documents.url }}" alt="Other Documents - {{ i.first_name }} {{ i.last_name }}">
+    </div>
+</div>
+{% endif %}
+
+{% endfor %}
+</div>
+</body>
+</html>

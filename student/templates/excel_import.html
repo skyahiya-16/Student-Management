@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Students from Excel</title>
+    <link rel="stylesheet" href="{% static 'css/excel.css' %}">
+</head>
+<body>
+    <div class="container">
+        <a href="{% url 'dashboard' %}" class="back-link">← Back to Dashboard</a>
+        
+        <h1>📊 Import Students from Excel</h1>
+        <p class="subtitle">Upload Excel file with 10,000 students data</p>
+
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <p class="{{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data" id="uploadForm">
+            {% csrf_token %}
+            <label for="fileInput" class="upload-area">
+                <div class="upload-icon">📁</div>
+                <div class="file-label">Click to upload Excel file</div>
+                <div class="file-info">Supported: .xlsx, .xls</div>
+                <div class="selected-file" id="selectedFile"></div>
+            </label>
+            <input type="file" name="excel_file" id="fileInput" accept=".xlsx,.xls" required>
+            
+            <button type="submit" class="btn" id="submitBtn" disabled>
+                📤 Upload & Import All Students
+            </button>
+        </form>
+
+        <div class="instructions">
+            <h3>📋 Required Excel Columns:</h3>
+            student_id | first_name | last_name | dob | age | gender | email | mobile | present_class | blood_group | admission_date | total_fees | paid_fees | remaining_fees | payment_mode | fee_status | current_address | permanent_address | previous_class | previous_marks | previous_school | board
+            <br><br>
+            <strong>Note:</strong> Date format must be YYYY-MM-DD (e.g., 2008-05-15)
+        </div>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const selectedFile = document.getElementById('selectedFile');
+        const submitBtn = document.getElementById('submitBtn');
+
+        fileInput.addEventListener('change', function(e) {
+            const fileName = e.target.files[0]?.name;
+            if (fileName) {
+                selectedFile.textContent = `✅ Selected: ${fileName}`;
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

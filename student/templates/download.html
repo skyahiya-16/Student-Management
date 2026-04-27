@@ -1,0 +1,108 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download Form - {{ student.first_name }} {{ student.last_name }}</title>
+
+  <link rel="stylesheet" href="{% static 'css/download.css' %}">
+</head>
+
+<body>
+
+  <div class="download-card" id="printArea">
+
+    <div class="top-bar">
+      <div class="heading">
+        <h1>📄 Student Admission Form</h1>
+        <p>Radiance Academy • Student Full Profile Form</p>
+      </div>
+
+      <div class="btns">
+        <a href="{% url 'dashboard' %}" class="btn">⬅ Back</a>
+        <button class="btn primary" onclick="window.print()">⬇ Download / Print</button>
+      </div>
+    </div>
+
+    <!-- Profile -->
+    <div class="profile-box">
+      {% if student.profile_image %}
+        <img class="profile-img" src="{{ student.profile_image.url }}" alt="Profile">
+      {% else %}
+        <img class="profile-img" src="https://via.placeholder.com/90x90?text=No+Image" alt="No Image">
+      {% endif %}
+
+      <div class="profile-info">
+        <h2>{{ student.first_name }} {{ student.last_name }}</h2>
+        <div class="tag">Student ID: {{ student.student_id }}</div>
+        <div class="tag">Class: {{ student.present_class }}</div>
+      </div>
+    </div>
+
+    <!-- Details -->
+    <div class="grid">
+
+      <div class="box">
+        <h3>👤 Personal Info</h3>
+        <div class="row"><span class="label">DOB</span><span class="value">{{ student.dob }}</span></div>
+        <div class="row"><span class="label">Age</span><span class="value">{{ student.age }}</span></div>
+        <div class="row"><span class="label">Gender</span><span class="value">{{ student.gender }}</span></div>
+        <div class="row"><span class="label">Blood Group</span><span class="value">{{ student.blood_group }}</span></div>
+      </div>
+
+      <div class="box">
+        <h3>📞 Contact Info</h3>
+        <div class="row"><span class="label">Mobile</span><span class="value">{{ student.mobile }}</span></div>
+        <div class="row"><span class="label">Email</span><span class="value">{{ student.email }}</span></div>
+        <div class="row"><span class="label">Current Address</span><span class="value">{{ student.current_address }}</span></div>
+        <div class="row"><span class="label">Permanent Address</span><span class="value">{{ student.permanent_address }}</span></div>
+      </div>
+
+      <div class="box">
+        <h3>🎓 Education</h3>
+        <div class="row"><span class="label">Present Class</span><span class="value">{{ student.present_class }}</span></div>
+        <div class="row"><span class="label">Previous Class</span><span class="value">{{ student.previous_class }}</span></div>
+        <div class="row"><span class="label">Previous Marks</span><span class="value">{{ student.previous_marks }}</span></div>
+        <div class="row"><span class="label">Previous School</span><span class="value">{{ student.previous_school }}</span></div>
+        <div class="row"><span class="label">Board</span><span class="value">{{ student.board }}</span></div>
+      </div>
+
+      <div class="box">
+        <h3>💰 Fees Details</h3>
+        <div class="row"><span class="label">Admission Date</span><span class="value">{{ student.admission_date }}</span></div>
+        <div class="row"><span class="label">Total Fees</span><span class="value">{{ student.total_fees }}</span></div>
+        <div class="row"><span class="label">Paid Fees</span><span class="value">{{ student.paid_fees }}</span></div>
+        <div class="row"><span class="label">Remaining Fees</span><span class="value">{{ student.remaining_fees }}</span></div>
+        <div class="row"><span class="label">Fee Status</span><span class="value">{{ student.fee_status }}</span></div>
+        <div class="row"><span class="label">Payment Mode</span><span class="value">{{ student.payment_mode }}</span></div>
+      </div>
+
+      <div class="box full">
+        <h3>📄 Documents</h3>
+
+        <div class="docs">
+          {% if student.previous_marksheet %}
+            <a class="doc" target="_blank" href="{{ student.previous_marksheet.url }}">📘 Marksheet</a>
+          {% endif %}
+
+          {% if student.aadhaar_card %}
+            <a class="doc" target="_blank" href="{{ student.aadhaar_card.url }}">🪪 Aadhaar</a>
+          {% endif %}
+
+          {% if student.signature %}
+            <a class="doc" target="_blank" href="{{ student.signature.url }}">✍️ Signature</a>
+          {% endif %}
+
+          {% if student.other_documents %}
+            <a class="doc" target="_blank" href="{{ student.other_documents.url }}">📎 Other Docs</a>
+          {% endif %}
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
